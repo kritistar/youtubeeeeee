@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone Completo</title>
+    <link rel="stylesheet" href="./yt/yt.css">
+</head>
+<body>
+
+    <div class="header">
+        <div class="brand">
+            <button class="menu-toggle" id="sidebarToggle">☰</button>
+            <div class="logo">▶</div>
+            <div class="title">YouTube</div>
+        </div>
+
+        <div class="search-container">
+            <div class="search">
+                <input id="searchInput" type="text" placeholder="Pesquisar vídeos, canais, playlists..." />
+                <button id="searchBtn" class="search-btn">🔍</button>
+            </div>
+            <button id="voiceSearch" class="voice-btn" title="Pesquisa por voz">🎤</button>
+        </div>
+
+        <div class="header-actions">
+            <button class="action-btn" id="create" title="Criar">➕</button>
+            <button class="action-btn" id="notifications" title="Notificações">🔔</button>
+            <button class="action-btn" id="toggleTheme" title="Tema">🌙</button>
+            <button class="action-btn profile" id="profile" title="Perfil">👤</button>
+        </div>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <div class="menu">
+            <a href="#">🏠 Início</a>
+            <a href="#">🔥 Em alta</a>
+            <a href="#">🎮 Games</a>
+            <a href="#">📺 Inscrições</a>
+        </div>
+
+        <div class="section-title">Biblioteca</div>
+        <div class="menu">
+            <a href="#">⏰ Histórico</a>
+            <a href="#">❤️ Vídeos que gostei</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="feed-header">
+            <h1>Início</h1>
+        </div>
+
+        <h2 class="section-title">Recomendados para você</h2>
+
+        <div class="grid" id="videoGrid">
+            <!-- Cards gerados por JS -->
+        </div>
+
+    </div>
+
+    <script>
+        // Toggle Sidebar
+        const sidebarToggle = document.getElementById("sidebarToggle");
+        const sidebar = document.getElementById("sidebar");
+        sidebarToggle.addEventListener("click", () => {
+            sidebar.classList.toggle("compact");
+        });
+
+        // Toggle Theme
+        const toggleBtn = document.getElementById("toggleTheme");
+        toggleBtn.addEventListener("click", () => document.body.classList.toggle("light"));
+
+        // Notificações
+        const notificationsBtn = document.getElementById("notifications");
+        notificationsBtn.addEventListener("click", () => {
+            alert("Você tem 3 notificações novas!");
+        });
+
+        // Criar
+        const createBtn = document.getElementById("create");
+        createBtn.addEventListener("click", () => {
+            alert("Menu de criação aberto");
+        });
+
+        // Perfil
+        const profileBtn = document.getElementById("profile");
+        profileBtn.addEventListener("click", () => {
+            alert("Perfil: João Silva");
+        });
+
+        // Pesquisa por voz
+        const voiceSearchBtn = document.getElementById("voiceSearch");
+        voiceSearchBtn.addEventListener("click", () => {
+            alert("Pesquisa por voz ativada");
+        });
+
+        const videoGrid = document.getElementById("videoGrid");
+        const videos = [
+            {title:"Allan - The Last of Us", channel:"Alan FPS", duration:"12:45", views:"152 mil", time:"2 dias atrás", likes:"8.5K", dislikes:"120", comments:"542", verified:true, rating:4.8, category:"Gaming", tags:["Action", "PS5"], thumb:"#FF6B35"},
+            {title:"Minecraft Esconde-Esconde - TazerCraft", channel:"TazerCraft", duration:"18:20", views:"1,2 M", time:"5 dias atrás", likes:"45K", dislikes:"890", comments:"3.2K", verified:true, rating:4.9, category:"Gaming", tags:["Minecraft", "Multiplayer"], live:false, thumb:"#00B4D8"},
+            {title:"A Lenda - Minecraft", channel:"TazerCraft", duration:"22:10", views:"890 mil", time:"1 semana atrás", likes:"32K", dislikes:"650", comments:"1.8K", verified:true, rating:4.7, category:"Gaming", tags:["Aventura", "Minecraft"], thumb:"#06A77D"},
+            {title:"Polícia e Ladrão", channel:"AuthenticGames", duration:"10:33", views:"543 mil", time:"3 dias atrás", likes:"18K", dislikes:"340", comments:"920", verified:false, rating:4.6, category:"Gaming", tags:["Ação", "Comédia"], thumb:"#FFB703"},
+            {title:"Black Eyes Years", channel:"BEY", duration:"8:15", views:"234 mil", time:"4 dias atrás", likes:"12K", dislikes:"280", comments:"450", verified:false, rating:4.5, category:"Music", tags:["Música", "Indie"], thumb:"#8B0000"},
+            {title:"Como fazer Jogo 3D no Unity", channel:"Code Masters", duration:"35:42", views:"456 mil", time:"1 semana atrás", likes:"22K", dislikes:"150", comments:"1.2K", verified:true, rating:4.9, category:"Education", tags:["Programação", "Unity", "Educação"], thumb:"#3A0CA3"},
+            {title:"React Hooks Completo 2025", channel:"Dev em Dobro", duration:"2:15:30", views:"1,8 M", time:"2 semanas atrás", likes:"89K", dislikes:"2.1K", comments:"5.4K", verified:true, rating:4.8, category:"Education", tags:["React", "JavaScript", "Desenvolvimento"], thumb:"#F72585"},
+            {title:"Dark Souls 3 - Speedrun", channel:"Gaming Pro", duration:"54:20", views:"789 mil", time:"3 dias atrás", likes:"34K", dislikes:"1.2K", comments:"2.1K", verified:true, rating:4.7, category:"Gaming", tags:["Speedrun", "Dark Souls"], thumb:"#2D1B00"},
+            {title:"Fortnite Clutch - Final da Partida", channel:"Casual Gamer", duration:"12:05", views:"345 mil", time:"6 horas atrás", likes:"15K", dislikes:"420", comments:"680", verified:false, rating:4.4, category:"Gaming", tags:["Fortnite", "Gameplay"], thumb:"#7209B7"},
+            {title:"Receita de Bolo de Chocolate", channel:"Culinária Fácil", duration:"8:45", views:"2,3 M", time:"2 dias atrás", likes:"98K", dislikes:"1.5K", comments:"8.2K", verified:true, rating:4.9, category:"Cooking", tags:["Receita", "Culinária", "Dessert"], thumb:"#6F4E37"},
+            {title:"Vlog - Um dia na minha vida", channel:"Daily Vlog", duration:"19:32", views:"156 mil", time:"1 dia atrás", likes:"8.2K", dislikes:"190", comments:"520", verified:false, rating:4.3, category:"Vlog", tags:["Vlog", "Lifestyle"], live:false, thumb:"#FF1493"},
+            {title:"Build PC Gamer - RTX 4080", channel:"Tech Reviews", duration:"28:15", views:"567 mil", time:"5 dias atrás", likes:"26K", dislikes:"890", comments:"1.5K", verified:true, rating:4.7, category:"Technology", tags:["Hardware", "PC", "Review"], thumb:"#00D9FF"}
+        ];
+
+        videos.forEach((v, index) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.onclick = () => showVideoDetails(v);
+            
+            const ratingStars = "⭐".repeat(Math.floor(v.rating));
+            
+            card.innerHTML = `
+                <div class="thumbnail" style="background:linear-gradient(135deg, ${v.thumb}, ${shadeColor(v.thumb, -30)});">
+                    <div class="thumb-content">
+                        <div class="thumb-text">${getThumbnailEmoji(v.category)} ${v.category}</div>
+                    </div>
+                    <div class="duration">${v.duration}</div>
+                    ${v.live ? '<div class="live-badge">🔴 AO VIVO</div>' : ''}
+                </div>
+                <div class="info">
+                    <div class="title-row">
+                        <div class="title">${v.title}</div>
+                        <button class="menu-btn" onclick="event.stopPropagation()">⋮</button>
+                    </div>
+                    <div class="meta">
+                        <span class="channel">${v.channel}</span>
+                        ${v.verified ? '<span class="verified">✓</span>' : ''}
+                    </div>
+                    <div class="stats">
+                        <span>${v.views} visualizações</span>
+                        <span class="separator">•</span>
+                        <span>${v.time}</span>
+                    </div>
+                    <div class="tags">
+                        ${v.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="engagement">
+                        <span class="engagement-item">👍 ${v.likes}</span>
+                        <span class="engagement-item">👎 ${v.dislikes}</span>
+                        <span class="engagement-item">💬 ${v.comments}</span>
+                        <span class="engagement-item">${ratingStars} ${v.rating}</span>
+                    </div>
+                </div>
+            `;
+            videoGrid.appendChild(card);
+        });
+
+        function showVideoDetails(video) {
+            const modal = document.createElement("div");
+            modal.className = "modal";
+            const ratingStars = "⭐".repeat(Math.floor(video.rating)) + " " + video.rating;
+            
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <button class="close-modal" onclick="this.parentElement.parentElement.remove()">✕</button>
+                    <div class="modal-header">
+                        <div class="modal-video">
+                            <div class="video-player">▶ ${video.title}</div>
+                        </div>
+                    </div>
+                    <div class="modal-body">
+                        <h2>${video.title}</h2>
+                        <div class="channel-info">
+                            <span class="channel-name">${video.channel}</span>
+                            ${video.verified ? '<span class="verified-large">✓ Verificado</span>' : ''}
+                        </div>
+                        <div class="video-stats-grid">
+                            <div class="stat-box">
+                                <span class="stat-label">Visualizações</span>
+                                <span class="stat-value">${video.views}</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Duração</span>
+                                <span class="stat-value">${video.duration}</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Curtidas</span>
+                                <span class="stat-value">${video.likes}</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Comentários</span>
+                                <span class="stat-value">${video.comments}</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Avaliação</span>
+                                <span class="stat-value">${ratingStars}</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Categoria</span>
+                                <span class="stat-value">${video.category}</span>
+                            </div>
+                        </div>
+                        <div class="tags-section">
+                            <strong>Tags:</strong>
+                            <div class="tags-list">
+                                ${video.tags.map(tag => `<span class="tag-large">${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-large">👍 ${video.likes}</button>
+                            <button class="action-large">👎 ${video.dislikes}</button>
+                            <button class="action-large">💬 ${video.comments}</button>
+                            <button class="action-large">📤 Compartilhar</button>
+                            <button class="action-large">✂️ Clipe</button>
+                            <button class="action-large">📋 Salvar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Função para retornar emoji baseado na categoria
+        function getThumbnailEmoji(category) {
+            const emojis = {
+                Gaming: "🎮",
+                Music: "🎵",
+                Education: "📚",
+                Cooking: "🍳",
+                Vlog: "📹",
+                Technology: "💻"
+            };
+            return emojis[category] || "▶";
+        }
+
+        // Função para escurecer cores
+        function shadeColor(color, percent) {
+            let R = parseInt(color.substring(1,3),16);
+            let G = parseInt(color.substring(3,5),16);
+            let B = parseInt(color.substring(5,7),16);
+
+            R = parseInt(R * (100 + percent) / 100);
+            G = parseInt(G * (100 + percent) / 100);
+            B = parseInt(B * (100 + percent) / 100);
+
+            R = (R<255)?R:255;
+            G = (G<255)?G:255;
+            B = (B<255)?B:255;
+
+            let RR = ((R.toString(16).length==1)?"0"+R.toString(16):R.toString(16));
+            let GG = ((G.toString(16).length==1)?"0"+G.toString(16):G.toString(16));
+            let BB = ((B.toString(16).length==1)?"0"+B.toString(16):B.toString(16));
+
+            return "#"+RR+GG+BB;
+        }
+    </script>
+
+</body>
+</html>
